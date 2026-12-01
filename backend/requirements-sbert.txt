@@ -1,0 +1,6 @@
+# Optional: Sentence-BERT comparison (stretch goal). Not needed to run the app or on Render.
+# Install the CPU-only PyTorch build first (avoids ~2 GB of GPU libraries):
+#   .venv/bin/pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+#   .venv/bin/pip install -r requirements-sbert.txt
+sentence-transformers==3.3.1
+transformers==4.46.3

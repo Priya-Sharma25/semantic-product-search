@@ -1,0 +1,397 @@
+{
+ "split": "dev",
+ "queries": 78,
+ "config": {
+  "weighting": "sif",
+  "remove_pc": true,
+  "w_title": 8,
+  "w_meta": 0,
+  "w_reviews": 0.25
+ },
+ "pooled_extra_judgments": 654,
+ "recall_ceiling": 0.2455,
+ "results": {
+  "bm25": {
+   "all": {
+    "recall_at_10": 0.1584,
+    "mrr": 0.8802,
+    "precision_at_10": 0.7692
+   },
+   "All_Beauty": {
+    "recall_at_10": 0.1812,
+    "mrr": 0.9071,
+    "precision_at_10": 0.8
+   },
+   "Appliances": {
+    "recall_at_10": 0.1621,
+    "mrr": 0.9263,
+    "precision_at_10": 0.8038
+   },
+   "Video_Games": {
+    "recall_at_10": 0.1318,
+    "mrr": 0.8074,
+    "precision_at_10": 0.7038
+   }
+  },
+  "bm25+filter": {
+   "all": {
+    "recall_at_10": 0.1584,
+    "mrr": 0.8813,
+    "precision_at_10": 0.7692
+   },
+   "All_Beauty": {
+    "recall_at_10": 0.1812,
+    "mrr": 0.9071,
+    "precision_at_10": 0.8
+   },
+   "Appliances": {
+    "recall_at_10": 0.1621,
+    "mrr": 0.9295,
+    "precision_at_10": 0.8038
+   },
+   "Video_Games": {
+    "recall_at_10": 0.1318,
+    "mrr": 0.8074,
+    "precision_at_10": 0.7038
+   }
+  },
+  "joint": {
+   "all": {
+    "recall_at_10": 0.1577,
+    "mrr": 0.89,
+    "precision_at_10": 0.7897
+   },
+   "All_Beauty": {
+    "recall_at_10": 0.2001,
+    "mrr": 0.9808,
+    "precision_at_10": 0.8577
+   },
+   "Appliances": {
+    "recall_at_10": 0.1315,
+    "mrr": 0.875,
+    "precision_at_10": 0.7692
+   },
+   "Video_Games": {
+    "recall_at_10": 0.1413,
+    "mrr": 0.8141,
+    "precision_at_10": 0.7423
+   }
+  },
+  "joint+filter": {
+   "all": {
+    "recall_at_10": 0.1584,
+    "mrr": 0.89,
+    "precision_at_10": 0.7936
+   },
+   "All_Beauty": {
+    "recall_at_10": 0.202,
+    "mrr": 0.9808,
+    "precision_at_10": 0.8654
+   },
+   "Appliances": {
+    "recall_at_10": 0.132,
+    "mrr": 0.875,
+    "precision_at_10": 0.7731
+   },
+   "Video_Games": {
+    "recall_at_10": 0.1413,
+    "mrr": 0.8141,
+    "precision_at_10": 0.7423
+   }
+  },
+  "per-category": {
+   "all": {
+    "recall_at_10": 0.1624,
+    "mrr": 0.8862,
+    "precision_at_10": 0.7949
+   },
+   "All_Beauty": {
+    "recall_at_10": 0.1985,
+    "mrr": 0.9274,
+    "precision_at_10": 0.8538
+   },
+   "Appliances": {
+    "recall_at_10": 0.1406,
+    "mrr": 0.8645,
+    "precision_at_10": 0.7692
+   },
+   "Video_Games": {
+    "recall_at_10": 0.148,
+    "mrr": 0.8667,
+    "precision_at_10": 0.7615
+   }
+  }
+ },
+ "vocabulary": {
+  "joint": 91282,
+  "All_Beauty": 33633,
+  "Appliances": 34983,
+  "Video_Games": 64841
+ },
+ "neighbours": {
+  "joint": {
+   "light": [
+    "bright",
+    "undertoned",
+    "lights",
+    "brighting",
+    "ligh",
+    "whitecast"
+   ],
+   "quiet": [
+    "loud",
+    "whisper_quiet",
+    "noisy",
+    "relatively_quiet",
+    "fairly_quiet",
+    "noiseless"
+   ],
+   "smooth": [
+    "silky_smooth",
+    "smoothe",
+    "smoth",
+    "smoooth",
+    "smooooth",
+    "thisproduct"
+   ],
+   "gift": [
+    "birthday_gift",
+    "christmas_gift",
+    "stocking_stuffer",
+    "birthday_present",
+    "holiday_gift",
+    "christmas_present"
+   ],
+   "clean": [
+    "cleaner",
+    "ckean",
+    "cleans",
+    "cleaning",
+    "squeaky_clean",
+    "clean_and_refreshed"
+   ],
+   "charge": [
+    "charged",
+    "charging",
+    "charges",
+    "recharge",
+    "charger",
+    "fully_charged"
+   ],
+   "drift": [
+    "drifting",
+    "stick_drift",
+    "joycon_drift",
+    "started_drifting",
+    "joystick_drift",
+    "drifts"
+   ],
+   "cast": [
+    "voice_actors",
+    "casting",
+    "emotive",
+    "patronus",
+    "cast_of_characters",
+    "supporting_cast"
+   ]
+  },
+  "All_Beauty": {
+   "light": [
+    "skintones",
+    "undertoned",
+    "subtle",
+    "summery",
+    "sheer",
+    "tantalizing"
+   ],
+   "quiet": [
+    "silent",
+    "loud",
+    "noise_level",
+    "noisy",
+    "much_quieter",
+    "quieter_than"
+   ],
+   "smooth": [
+    "smoothe",
+    "smoth",
+    "silky_smooth",
+    "smooooth",
+    "smooooooth",
+    "silky"
+   ],
+   "gift": [
+    "birthday_gift",
+    "christmas_gift",
+    "stocking_stuffer",
+    "present",
+    "christmas_present",
+    "birthday_present"
+   ],
+   "clean": [
+    "cleans",
+    "cleaned",
+    "cleaning",
+    "squeaky_clean",
+    "clean_and_refreshed",
+    "freah"
+   ],
+   "charge": [
+    "charging",
+    "battery",
+    "recharge",
+    "charged",
+    "fully_charged",
+    "recharging"
+   ],
+   "drift": [
+    "assaulting",
+    "smushing",
+    "slacks",
+    "suffocate",
+    "overdid",
+    "deflate"
+   ],
+   "cast": [
+    "whitish",
+    "ashen",
+    "white_cast",
+    "enameled",
+    "caste",
+    "whitecast"
+   ]
+  },
+  "Appliances": {
+   "light": [
+    "lights",
+    "dimmed",
+    "indicator_light",
+    "bright",
+    "led_light",
+    "lighting"
+   ],
+   "quiet": [
+    "fairly_quiet",
+    "silent",
+    "relatively_quiet",
+    "quietly",
+    "whisper_quiet",
+    "surprisingly_quiet"
+   ],
+   "smooth": [
+    "smoothly",
+    "smoother",
+    "silky",
+    "gliding",
+    "creamy",
+    "textured"
+   ],
+   "gift": [
+    "christmas_gift",
+    "birthday_gift",
+    "christmas_present",
+    "stocking_stuffer",
+    "mother's_day",
+    "birthday_present"
+   ],
+   "clean": [
+    "ckean",
+    "cleaning",
+    "usr",
+    "cleaner",
+    "wipe_down",
+    "touse"
+   ],
+   "charge": [
+    "charged",
+    "charges",
+    "charging",
+    "wanted_to_charge",
+    "fee",
+    "service_fee"
+   ],
+   "drift": [
+    "unwinding",
+    "juuuust",
+    "bathed",
+    "bucker",
+    "slump",
+    "massaged"
+   ],
+   "cast": [
+    "alloy",
+    "chrome_plated",
+    "chromed",
+    "sintered",
+    "plated",
+    "steels"
+   ]
+  },
+  "Video_Games": {
+   "light": [
+    "lights",
+    "led_light",
+    "glow",
+    "bright",
+    "dim",
+    "led_lights"
+   ],
+   "quiet": [
+    "loud",
+    "noisy",
+    "whisper_quiet",
+    "quieter",
+    "fairly_quiet",
+    "silent"
+   ],
+   "smooth": [
+    "silky",
+    "silky_smooth",
+    "smoothe",
+    "smoth",
+    "smooth_glide",
+    "slick"
+   ],
+   "gift": [
+    "christmas_gift",
+    "birthday_gift",
+    "christmas_present",
+    "birthday_present",
+    "xmas_gift",
+    "holiday_gift"
+   ],
+   "clean": [
+    "cleaning",
+    "cleaned",
+    "dust",
+    "windex",
+    "q_tips",
+    "disinfect"
+   ],
+   "charge": [
+    "charged",
+    "charging",
+    "charges",
+    "recharge",
+    "charger",
+    "hold_a_charge"
+   ],
+   "drift": [
+    "drifting",
+    "stick_drift",
+    "joystick_drift",
+    "drifts",
+    "started_drifting",
+    "joycon_drift"
+   ],
+   "cast": [
+    "voice_actors",
+    "supporting_characters",
+    "awakening's",
+    "reprise",
+    "voiced",
+    "sorey"
+   ]
+  }
+ }
+}

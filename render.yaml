@@ -1,0 +1,48 @@
+# Render Blueprint for ReviewLens — see docs/DEPLOY.md for the step-by-step guide.
+# Two services: the FastAPI backend (web service) and the React frontend (static site).
+services:
+  - type: web
+    name: reviewlens-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python -m pipeline.fetch_artifacts
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: MALLOC_ARENA_MAX
+        value: "2"                       # keeps Python's memory use flat on the 512 MB tier
+      - key: RL_INDEX_NAME
+        value: lite                      # the small deploy index (fits the 512 MB free tier)
+      - key: RL_EVAL_INDEX_NAME
+        value: default                   # dashboard shows the research results from the full index
+      - key: RL_ALLOW_EVAL_RUN
+        value: "false"
+      - key: RL_JWT_SECRET
+        generateValue: true              # Render creates a random secret
+      - key: RL_ARTIFACT_URL
+        sync: false                      # you paste the archive URL in the Render dashboard
+      - key: RL_ARTIFACT_SHA256
+        sync: false                      # contents of deploy/reviewlens-artifacts.sha256
+      - key: RL_DEMO_PASSWORD
+        sync: false                      # password for the two demo accounts (8+ characters)
+      - key: RL_CORS_ORIGINS
+        sync: false                      # e.g. ["https://reviewlens-web.onrender.com"]
+
+  - type: web
+    name: reviewlens-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: VITE_API_URL
+        sync: false                      # e.g. https://reviewlens-api.onrender.com
+    routes:
+      - type: rewrite                    # single-page app: every path serves index.html
+        source: /*
+        destination: /index.html

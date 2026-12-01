@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets and local settings (never commit)
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# Data (4.9 GB raw + intermediate files; rebuilt with `make download` and `make data`)
+backend/data/
+
+# Trained models and indexes (GBs; rebuilt by the pipeline).
+# Small result files ARE committed as evidence: the final test run, the dev run and the tuning results.
+backend/artifacts/*
+!backend/artifacts/eval/
+backend/artifacts/eval/*
+!backend/artifacts/eval/default_test_20261130_212847.json
+!backend/artifacts/eval/default_dev_20261130_211905.json
+!backend/artifacts/tuning/
+
+# Logs and local databases
+backend/logs/
+*.log
+*.sqlite
+
+# Node
+node_modules/
+frontend/dist/
+
+# Presentation build tooling (the .pptx and .pdf themselves are committed)
+docs/presentation/node_modules/
+docs/presentation/.venv/
+
+# Deploy archive (about 104 MB; uploaded as a GitHub release asset instead)
+deploy/
+*.tar.gz
+
+# Local tool settings (contain absolute paths on this machine)
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

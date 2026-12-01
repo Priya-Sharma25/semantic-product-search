@@ -1,0 +1,195 @@
+# ReviewLens labeled query set — 150 shopper queries (50 per category, 3 styles).
+#
+# Each query has a written relevance rule over product METADATA ONLY (title and category path),
+# never over review text, so the search model cannot influence its own labels.
+#
+# Judging principle (agreed with the human reviewer on 2026-11-30):
+#   the title must confirm the product TYPE; claims a title rarely states (waterproof, non-sticky,
+#   compact ...) are not required; a title that contradicts the request, or a product of a different
+#   type (accessory, part, whole appliance for a repair query), is not relevant.
+#
+#   split:            dev or test — FIXED; never change it (tuning may only use dev queries)
+#   match:            list of groups; every group must match (inside a group ANY term may match)
+#   soft:             indexes of match groups that are NOT required (claims titles rarely state)
+#   conflicts:        words that contradict the request; they count only if the title doesn't also
+#                     state a requested attribute ("wired" vs "wireless")
+#   not_types:        nouns that make the product a different type when they head the title
+#                     ("Brush Cleaning MAT", "CHARGER for Xbox controller")
+#   exclude:          if one of these words appears anywhere, the product is not relevant
+#   no_parts:         titles naming a replacement part are not relevant (whole appliances only)
+#   accessory_check:  common accessory nouns heading the title (case, cable, charger ...) = not relevant
+#   repair:           only repair parts count; a whole appliance (a new dryer) is not relevant
+#
+# Term syntax (case-insensitive, whole words; plurals and attached digits match: filters, 15pcs, spf50):
+#   word        exact word or phrase ("ice maker" also matches "ice-maker")
+#   word*       prefix ("moistur*" matches moisturizer, moisturizing)
+#   leaf:word   the product's most specific category, e.g. "leaf:games" = a game, not an accessory
+#   path:word   anywhere in the category path (titles and paths are both evidence; the root is ignored)
+#
+# Manual corrections live in eval/label_overrides.csv and always win over these rules.
+
+queries:
+  # ===================================================== ALL BEAUTY
+  # ---- keyword
+  - {id: b01, category: All_Beauty, style: keyword, split: dev, query: "vitamin c serum", match: [[serum], [vitamin c, ascorbic]]}
+  - {id: b02, category: All_Beauty, style: keyword, split: test, query: "argan oil shampoo", match: [[shampoo], [argan]]}
+  - {id: b03, category: All_Beauty, style: keyword, split: dev, query: "matte liquid lipstick", match: [[lipstick, lip stick], [matte]], soft: [1]}
+  - {id: b04, category: All_Beauty, style: keyword, split: test, query: "waterproof mascara", match: [[mascara], [waterproof]], soft: [1]}
+  - {id: b05, category: All_Beauty, style: keyword, split: dev, query: "liquid eyeliner", match: [[eyeliner, eye liner], [liquid]], soft: [1], conflicts: [pencil], not_types: [eyelash*, lashes, applicator, tool, eyebrow, brow], accessory_check: true}
+  - {id: b06, category: All_Beauty, style: keyword, split: test, query: "hyaluronic acid moisturizer", match: [[moistur*, cream, lotion, gel], [hyaluronic]]}
+  - {id: b07, category: All_Beauty, style: keyword, split: dev, query: "beard oil", match: [[beard], [oil]]}
+  - {id: b08, category: All_Beauty, style: keyword, split: test, query: "electric toothbrush", match: [[toothbrush], [electric, sonic, rechargeable]], not_types: [head, heads], accessory_check: true}
+  - {id: b09, category: All_Beauty, style: keyword, split: dev, query: "nail polish set", match: [[nail polish, nail lacquer, gel polish], [set, kit, pack, colors, pcs]]}
+  - {id: b10, category: All_Beauty, style: keyword, split: test, query: "makeup brush set", match: [[brush*], [makeup, foundation, eyeshadow, blending, kabuki], [set, kit, pcs, piece*]], not_types: [cleaner, cleaning, mat], accessory_check: true}
+  - {id: b11, category: All_Beauty, style: keyword, split: dev, query: "hair straightener flat iron", match: [[straightener, flat iron, straightening]], not_types: [brush cleaner], accessory_check: true}
+  - {id: b12, category: All_Beauty, style: keyword, split: test, query: "tea tree body wash", match: [[body wash, shower gel, wash], [tea tree]]}
+  - {id: b13, category: All_Beauty, style: keyword, split: dev, query: "lip balm", match: [[lip balm, lip butter, chapstick, lip care]], accessory_check: true}
+  - {id: b14, category: All_Beauty, style: keyword, split: test, query: "false eyelashes", match: [[eyelash*, lashes, lash]], not_types: [serum, curler, glue, adhesive, growth, remover, tint, comb]}
+  - {id: b15, category: All_Beauty, style: keyword, split: dev, query: "dry shampoo", match: [[dry shampoo]]}
+  - {id: b16, category: All_Beauty, style: keyword, split: test, query: "retinol night cream", match: [[cream, moistur*, serum, lotion], [retinol]]}
+  - {id: b17, category: All_Beauty, style: keyword, split: dev, query: "deodorant for men", match: [[deodorant, antiperspirant], [men, man, male, mens]]}
+  # ---- descriptive
+  - {id: b18, category: All_Beauty, style: descriptive, split: dev, query: "light moisturizer for oily skin", match: [[moistur*, lotion, gel cream, cream], [oily, oil free, mattifying, matte]]}
+  - {id: b19, category: All_Beauty, style: descriptive, split: test, query: "gentle face wash for sensitive skin", match: [[cleanser, face wash, facial wash, cleansing], [sensitive, gentle]]}
+  - {id: b20, category: All_Beauty, style: descriptive, split: dev, query: "long lasting lipstick for dry lips", match: [[lipstick, lip color, lip colour], [long lasting, longwear, long wear], [moistur*, hydrat*, nourish*, dry lips, conditioning, balm]], soft: [1]}
+  - {id: b21, category: All_Beauty, style: descriptive, split: test, query: "hair oil for frizz in humidity", match: [[oil, serum, spray, cream, smoothing, treatment], [frizz*, anti-frizz, humidity]]}
+  - {id: b22, category: All_Beauty, style: descriptive, split: dev, query: "tinted moisturizer with spf for daily wear", match: [[tinted, bb cream, cc cream, skin tint], [spf]]}
+  - {id: b23, category: All_Beauty, style: descriptive, split: test, query: "shampoo for thinning hair", match: [[shampoo], [thinning, hair loss, hair growth, thicken*, volum*, biotin]]}
+  - {id: b24, category: All_Beauty, style: descriptive, split: dev, query: "curling iron for long hair", match: [[curling iron, curling wand, curler, curling]], exclude: [eyelash, lash], accessory_check: true}
+  - {id: b25, category: All_Beauty, style: descriptive, split: test, query: "natural looking wig for women", match: [[wig, wigs], [human hair, natural, realistic]], soft: [1]}
+  - {id: b26, category: All_Beauty, style: descriptive, split: dev, query: "nail kit for a manicure at home", match: [[manicure, nail kit, gel nail kit, nail set, pedicure, gel kit, polish kit, starter kit, nail extension kit]]}
+  - {id: b27, category: All_Beauty, style: descriptive, split: test, query: "soothing face mask for dry skin", match: [[face mask, facial mask, sheet mask, sleeping mask, mask], [hydrat*, moistur*, dry, sooth*, calm*]], soft: [1], exclude: [hair, eye]}
+  - {id: b28, category: All_Beauty, style: descriptive, split: dev, query: "eye cream for dark circles and puffiness", match: [[eye cream, eye gel, eye serum, under eye, eye patch*, eye mask*, eye pads], [dark circle*, puff*, bags]]}
+  - {id: b29, category: All_Beauty, style: descriptive, split: test, query: "fragrance free lotion for eczema", match: [[lotion, cream, moistur*, balm], [eczema, fragrance free, unscented, sensitive]]}
+  - {id: b30, category: All_Beauty, style: descriptive, split: dev, query: "hair dryer that dries fast without damage", match: [[hair dryer, blow dryer, blowdryer, hairdryer]], not_types: [hood, attachment, diffuser], accessory_check: true}
+  - {id: b31, category: All_Beauty, style: descriptive, split: test, query: "waterproof eyeliner that doesn't smudge", match: [[eyeliner, eye liner], [waterproof, smudge*, long lasting]], soft: [1]}
+  - {id: b32, category: All_Beauty, style: descriptive, split: dev, query: "spa gift set for women", match: [[gift set, gift box, gift basket, spa gift, bath set, spa set, gift]]}
+  - {id: b33, category: All_Beauty, style: descriptive, split: test, query: "men's shaving kit with razor", match: [[razor, shaving, shave], [kit, set]]}
+  - {id: b34, category: All_Beauty, style: descriptive, split: dev, query: "scalp scrub for dandruff", match: [[scalp, shampoo, scrub], [dandruff, flak*, itchy]]}
+  # ---- problem
+  - {id: b35, category: All_Beauty, style: problem, split: dev, query: "sunscreen that doesn't leave a white cast", match: [[sunscreen, sunblock, sun screen, sun cream, spf]]}
+  - {id: b36, category: All_Beauty, style: problem, split: test, query: "shampoo that doesn't dry out curly hair", match: [[shampoo, co-wash, cowash, cleansing conditioner], [curl*, curly, wavy, moistur*, hydrat*, sulfate free]], soft: [1]}
+  - {id: b37, category: All_Beauty, style: problem, split: dev, query: "lipstick that doesn't dry out my lips", match: [[lipstick, lip color], [moistur*, hydrat*, creamy, cream, nourish*, satin]], soft: [1]}
+  - {id: b38, category: All_Beauty, style: problem, split: test, query: "mascara that doesn't clump or flake", match: [[mascara], [clump*, flake*, lengthening, tubing, smudge*]], soft: [1], not_types: [primer, serum, conditioner]}
+  - {id: b39, category: All_Beauty, style: problem, split: dev, query: "deodorant that doesn't stain clothes", match: [[deodorant, antiperspirant], [stain*, invisible, clear, aluminum free, natural]], soft: [1]}
+  - {id: b40, category: All_Beauty, style: problem, split: test, query: "acne treatment that doesn't dry out skin", match: [[acne, blemish, pimple, breakout*], [treatment, serum, gel, cream, patch*, cleanser, spot]]}
+  - {id: b41, category: All_Beauty, style: problem, split: dev, query: "nail polish that doesn't chip", match: [[nail polish, gel polish, nail lacquer, top coat], [chip*, long lasting, gel]], soft: [1]}
+  - {id: b42, category: All_Beauty, style: problem, split: test, query: "lip gloss that isn't sticky", match: [[lip gloss, lip oil, lip glaze], [non sticky, sticky, moistur*, hydrat*]], soft: [1]}
+  - {id: b43, category: All_Beauty, style: problem, split: dev, query: "razor that doesn't cause bumps or irritation", match: [[razor, shaver, safety razor], [bump*, sensitive, irritation, ingrown]], soft: [1], not_types: [cream, gel, foam, balm, oil, lotion, soap, butter]}
+  - {id: b44, category: All_Beauty, style: problem, split: test, query: "foundation that doesn't look cakey", match: [[foundation, skin tint], [lightweight, natural, dewy, serum, buildable, breathable]], soft: [1]}
+  - {id: b45, category: All_Beauty, style: problem, split: dev, query: "hair spray that isn't crunchy", match: [[hair spray, hairspray, hair mist, styling spray], [flexible, touchable, light, soft, brushable]], soft: [1]}
+  - {id: b46, category: All_Beauty, style: problem, split: test, query: "perfume that lasts all day", match: [[perfume, eau de parfum, eau de toilette, parfum]]}
+  - {id: b47, category: All_Beauty, style: problem, split: dev, query: "brush that detangles wet hair without pulling", match: [[brush, comb], [detangl*, wet]]}
+  - {id: b48, category: All_Beauty, style: problem, split: test, query: "face wash that removes makeup without stripping", match: [[cleanser, cleansing, face wash, micellar, makeup remover], [makeup, gentle, hydrat*, oil]], soft: [1]}
+  - {id: b49, category: All_Beauty, style: problem, split: dev, query: "hair dye that covers gray hair", match: [[hair dye, hair color, hair colour, permanent color, root], [gray, grey, coverage, cover*]], soft: [1]}
+  - {id: b50, category: All_Beauty, style: problem, split: test, query: "eyelash glue that holds all day", match: [[lash glue, eyelash glue, lash adhesive, eyelash adhesive, lash bond]]}
+
+  # ===================================================== APPLIANCES
+  # ---- keyword
+  - {id: a01, category: Appliances, style: keyword, split: dev, query: "countertop dishwasher", match: [[dishwasher], [countertop, portable, compact, mini]], no_parts: true, accessory_check: true}
+  - {id: a02, category: Appliances, style: keyword, split: test, query: "refrigerator water filter", match: [[water filter, filter], [refrigerator, fridge]]}
+  - {id: a03, category: Appliances, style: keyword, split: dev, query: "portable washing machine", match: [[washing machine, washer], [portable, compact, mini, twin tub]], not_types: [dryer], no_parts: true, accessory_check: true}
+  - {id: a04, category: Appliances, style: keyword, split: test, query: "countertop ice maker", match: [[ice maker, ice machine], [countertop, portable, compact]], no_parts: true, accessory_check: true}
+  - {id: a05, category: Appliances, style: keyword, split: dev, query: "range hood", match: [[range hood, vent hood, cooker hood, range hoods]], no_parts: true}
+  - {id: a06, category: Appliances, style: keyword, split: test, query: "induction cooktop", match: [[induction], [cooktop, burner, hob, stove]], no_parts: true}
+  - {id: a07, category: Appliances, style: keyword, split: dev, query: "milk frother", match: [[frother]], not_types: [frothing pitcher, steaming pitcher]}
+  - {id: a08, category: Appliances, style: keyword, split: test, query: "reusable coffee filter", match: [[coffee filter, k cup, pod, filter], [reusable, permanent, refillable]]}
+  - {id: a09, category: Appliances, style: keyword, split: dev, query: "humidifier wick filter", match: [[wick, filter], [humidifier]]}
+  - {id: a10, category: Appliances, style: keyword, split: test, query: "mini fridge", match: [[mini fridge, compact refrigerator, mini refrigerator, dorm fridge, beverage refrigerator, beverage cooler, compact fridge]], not_types: [freezer], no_parts: true, accessory_check: true}
+  - {id: a11, category: Appliances, style: keyword, split: dev, query: "dryer vent cleaning kit", match: [[vent, lint], [clean*, brush, kit]]}
+  - {id: a12, category: Appliances, style: keyword, split: test, query: "washer drain pump", match: [[drain pump, water pump, pump], [washer, washing]]}
+  - {id: a13, category: Appliances, style: keyword, split: dev, query: "stove burner covers", match: [[burner cover*, stove cover*, stovetop cover*, stove top cover*, drip pan*, burner liner*, stove liner*]]}
+  - {id: a14, category: Appliances, style: keyword, split: test, query: "beverage refrigerator", match: [[beverage, wine], [refrigerator, fridge, cooler]], no_parts: true, accessory_check: true}
+  - {id: a15, category: Appliances, style: keyword, split: dev, query: "washer door lock", match: [[door lock, lid lock, lid switch, door latch, door switch, lock assembly], [washer, washing]]}
+  - {id: a16, category: Appliances, style: keyword, split: test, query: "electric range oven", match: [[range, oven, stove], [electric]], not_types: [hood, microwave, toaster], no_parts: true, accessory_check: true}
+  - {id: a17, category: Appliances, style: keyword, split: dev, query: "dryer lint screen", match: [[lint], [screen, trap, filter]]}
+  # ---- descriptive
+  - {id: a18, category: Appliances, style: descriptive, split: dev, query: "quiet dishwasher for a small apartment", match: [[dishwasher], [countertop, portable, compact, mini, slim, 18 inch]], soft: [1], no_parts: true, accessory_check: true}
+  - {id: a19, category: Appliances, style: descriptive, split: test, query: "small washer for apartment laundry", match: [[washing machine, washer], [portable, compact, mini, small, apartment]], soft: [1], not_types: [dryer], no_parts: true, accessory_check: true}
+  - {id: a20, category: Appliances, style: descriptive, split: dev, query: "ice maker that makes nugget ice", match: [[ice maker, ice machine], [nugget, pellet, chewable, sonic]]}
+  - {id: a21, category: Appliances, style: descriptive, split: test, query: "compact fridge for a dorm room", match: [[refrigerator, fridge], [mini, compact, dorm]], soft: [1], not_types: [freezer], no_parts: true, accessory_check: true}
+  - {id: a22, category: Appliances, style: descriptive, split: dev, query: "water filter that fits my samsung fridge", match: [[filter], [samsung]]}
+  - {id: a23, category: Appliances, style: descriptive, split: test, query: "range hood over the stove that vents outside", match: [[range hood, hood], [ducted, wall mount*, under cabinet, vent*]], soft: [1], no_parts: true, accessory_check: true}
+  - {id: a24, category: Appliances, style: descriptive, split: dev, query: "portable cooktop for a small kitchen", match: [[cooktop, burner, hot plate, hotplate, stove], [portable, single, countertop, electric, induction]], soft: [1], no_parts: true, accessory_check: true}
+  - {id: a25, category: Appliances, style: descriptive, split: test, query: "humidifier for the bedroom", match: [[humidifier, humidifiers]], not_types: [wick, wicks, filter, filters, cleaner, tablet*, parts], accessory_check: true}
+  - {id: a26, category: Appliances, style: descriptive, split: dev, query: "replacement knobs for gas stove", match: [[knob*], [stove, range, oven, burner, gas]]}
+  - {id: a27, category: Appliances, style: descriptive, split: test, query: "dishwasher rack replacement for the top shelf", match: [[rack, basket, wheel*, tine*, roller*], [dishwasher]]}
+  - {id: a28, category: Appliances, style: descriptive, split: dev, query: "frother for making lattes at home", match: [[frother, steamer], [milk]], not_types: [frothing pitcher, steaming pitcher]}
+  - {id: a29, category: Appliances, style: descriptive, split: test, query: "coffee filter for keurig", match: [[filter, k cup, pod], [keurig]]}
+  - {id: a30, category: Appliances, style: descriptive, split: dev, query: "refrigerator door handle replacement", match: [[handle, handles], [refrigerator, fridge, freezer]], conflicts: [range, stove, oven, dishwasher, microwave]}
+  - {id: a31, category: Appliances, style: descriptive, split: test, query: "egg holder for the fridge", match: [[egg, eggs], [tray, holder, container, storage, bin, organizer]]}
+  - {id: a32, category: Appliances, style: descriptive, split: dev, query: "heating element for an electric oven", match: [[heating element, bake element, broil element, element], [oven, range, stove]]}
+  - {id: a33, category: Appliances, style: descriptive, split: test, query: "washer door seal", match: [[door seal, door boot, door gasket, bellow*, boot seal], [washer, washing]]}
+  - {id: a34, category: Appliances, style: descriptive, split: dev, query: "dryer heating element replacement", match: [[heating element, element, heater], [dryer]]}
+  # ---- problem
+  - {id: a35, category: Appliances, style: problem, split: dev, query: "dishwasher rack wheels keep falling off", match: [[wheel*, roller*], [dishwasher]], repair: true}
+  - {id: a36, category: Appliances, style: problem, split: test, query: "fridge water tastes bad", match: [[water filter, filter], [refrigerator, fridge]], repair: true}
+  - {id: a37, category: Appliances, style: problem, split: dev, query: "dryer takes too long to dry clothes", match: [[vent, lint, thermal fuse, heating element, thermostat, cycling thermostat], [dryer]], repair: true}
+  - {id: a38, category: Appliances, style: problem, split: test, query: "washer won't drain", match: [[drain pump, pump, drain hose, filter], [washer, washing]], repair: true}
+  - {id: a39, category: Appliances, style: problem, split: dev, query: "ice maker in my fridge stopped making ice", match: [[ice maker, inlet valve, water valve], [refrigerator, fridge, replacement, assembly, kit]], exclude: [countertop, counter top, portable], repair: true}
+  - {id: a40, category: Appliances, style: problem, split: test, query: "stove burner won't light", match: [[igniter, ignitor, spark, thermocouple, switch, electrode, burner element, surface element, heating element, surface burner, burner], [gas, stove, range, oven, burner]], not_types: [cover, drip pan], repair: true}
+  - {id: a41, category: Appliances, style: problem, split: dev, query: "oven doesn't heat evenly", match: [[bake element, heating element, temperature sensor, igniter, thermostat, convection fan, element], [oven, range]], repair: true}
+  - {id: a42, category: Appliances, style: problem, split: test, query: "fridge leaking water on the floor", match: [[inlet valve, water valve, drain, defrost, water line, filter housing, valve, drain tube, dispenser hose, water reservoir, water tank, hose], [refrigerator, fridge]], repair: true}
+  - {id: a43, category: Appliances, style: problem, split: dev, query: "dryer making a squeaking noise", match: [[drum roller*, roller*, idler pulley, idler, belt, glide*, bearing, support roller*], [dryer]], repair: true}
+  - {id: a44, category: Appliances, style: problem, split: test, query: "washing machine shaking during spin", match: [[shock absorber*, suspension, damper*, spring*, anti vibration, vibration, pad*, feet], [washer, washing]], repair: true}
+  - {id: a45, category: Appliances, style: problem, split: dev, query: "coffee grounds ending up in my cup", match: [[filter, reusable pod, refillable pod, pour over pod], [coffee, keurig, k cup, pod]], repair: true}
+  - {id: a46, category: Appliances, style: problem, split: test, query: "dishwasher not draining", match: [[drain pump, drain hose, pump, check valve, drain, hose, filter], [dishwasher]], repair: true}
+  - {id: a47, category: Appliances, style: problem, split: dev, query: "humidifier filter gets moldy", match: [[filter, wick, cleaner, tablet*, treatment, bacteriostatic], [humidifier]], repair: true}
+  - {id: a48, category: Appliances, style: problem, split: test, query: "range hood grease filter is clogged", match: [[filter], [range hood, hood, grease]], repair: true}
+  - {id: a49, category: Appliances, style: problem, split: dev, query: "refrigerator not cooling enough", match: [[thermostat, fan motor, evaporator, condenser, temperature control, defrost, thermistor, sensor, start relay, relay], [refrigerator, fridge, freezer]], repair: true}
+  - {id: a50, category: Appliances, style: problem, split: test, query: "lint everywhere after drying clothes", match: [[lint, vent kit, vent], [dryer, screen, trap]], repair: true}
+
+  # ===================================================== VIDEO GAMES
+  # ---- keyword
+  - {id: g01, category: Video_Games, style: keyword, split: dev, query: "wireless gaming headset", match: [[headset, headphone*], [wireless, bluetooth]], soft: [1], conflicts: [wired], not_types: [stand, hanger, ear pad*, cushion*, cable, adapter], accessory_check: true}
+  - {id: g02, category: Video_Games, style: keyword, split: test, query: "mechanical gaming keyboard", match: [[keyboard], [mechanical]], soft: [1], conflicts: [membrane], not_types: [keycap*, wrist rest], accessory_check: true}
+  - {id: g03, category: Video_Games, style: keyword, split: dev, query: "gaming mouse", match: [[mouse, mice]], not_types: [pad, mat, bungee, skates, feet, grip tape], accessory_check: true}
+  - {id: g04, category: Video_Games, style: keyword, split: test, query: "racing wheel", match: [[racing wheel, steering wheel]], not_types: [stand, mount, cockpit], accessory_check: true}
+  - {id: g05, category: Video_Games, style: keyword, split: dev, query: "ps4 controller", match: [[controller, gamepad, dualshock], [ps4, playstation 4]], not_types: [joystick*, thumbstick*, analog stick*, battery, charger, adapter, trigger*, faceplate*, kit, parts], accessory_check: true}
+  - {id: g06, category: Video_Games, style: keyword, split: test, query: "nintendo switch case", match: [[case, carrying, pouch, bag], [switch]]}
+  - {id: g07, category: Video_Games, style: keyword, split: dev, query: "controller charging station", match: [[charging station, charging dock, charger, charging stand, dock], [controller*, joy-con, joycon]]}
+  - {id: g08, category: Video_Games, style: keyword, split: test, query: "vr headset", match: [[vr, virtual reality], [headset, glasses]], not_types: [cable, case, strap, lens*, cover, grip*, controller, stand, cushion, facial interface, face pad], accessory_check: true}
+  - {id: g09, category: Video_Games, style: keyword, split: dev, query: "xbox one controller", match: [[controller, gamepad], [xbox one, xbox series, xbox]], not_types: [joystick*, thumbstick*, analog stick*, battery, charger, adapter, trigger*, faceplate*, kit, parts], accessory_check: true}
+  - {id: g10, category: Video_Games, style: keyword, split: test, query: "thumb grips", match: [[thumb grip*, thumbstick cap*, stick cap*, analog cap*, thumbstick grip*, joystick cap*, thumb stick cap*]]}
+  - {id: g11, category: Video_Games, style: keyword, split: dev, query: "extra large mouse pad", match: [[mouse pad, mousepad, mouse mat, desk mat, desk pad]]}
+  - {id: g12, category: Video_Games, style: keyword, split: test, query: "usb microphone for streaming", match: [[microphone, mic], [usb, streaming, podcast, condenser]], soft: [1], not_types: [headset, headphone*, earbud*, earphone*]}
+  - {id: g13, category: Video_Games, style: keyword, split: dev, query: "nintendo switch screen protector", match: [[screen protector, tempered glass], [switch]]}
+  - {id: g14, category: Video_Games, style: keyword, split: test, query: "pokemon game for switch", match: [[pokemon, "pokémon"], [switch, "leaf:games"]]}
+  - {id: g15, category: Video_Games, style: keyword, split: dev, query: "mario kart", match: [[mario kart]]}
+  - {id: g16, category: Video_Games, style: keyword, split: test, query: "ps5 cooling fan", match: [[cool*, fan], [ps5, playstation 5]]}
+  - {id: g17, category: Video_Games, style: keyword, split: dev, query: "joystick for flight simulator", match: [[joystick, hotas, flight stick, throttle, yoke], [flight, sim*, hotas]]}
+  # ---- descriptive
+  - {id: g18, category: Video_Games, style: descriptive, split: dev, query: "relaxing game to play with kids", match: [["leaf:games"], [kids, family, party, farm*, animal*, lego, kirby, yoshi, cozy, crafting, island, harvest moon, stardew, animal crossing]]}
+  - {id: g19, category: Video_Games, style: descriptive, split: test, query: "scary horror game for ps4", match: [["leaf:games"], [horror, resident evil, zombie*, silent hill, outlast, evil within, until dawn, dead], [ps4, playstation 4]], exclude: [deadpool]}
+  - {id: g20, category: Video_Games, style: descriptive, split: dev, query: "headset with a good mic for discord", match: [[headset], [mic, microphone, noise cancel*, noise canceling]], soft: [1], accessory_check: true}
+  - {id: g21, category: Video_Games, style: descriptive, split: test, query: "controller for pc gaming", match: [[controller, gamepad], [pc, windows, computer]], not_types: [joystick*, thumbstick*, analog stick*, battery, charger, adapter, trigger*, faceplate*, kit, parts], accessory_check: true}
+  - {id: g22, category: Video_Games, style: descriptive, split: dev, query: "quiet keyboard for gaming at night", match: [[keyboard], [silent, quiet, membrane, low profile, backlit]], soft: [1], accessory_check: true}
+  - {id: g23, category: Video_Games, style: descriptive, split: test, query: "racing game with realistic driving", match: [["leaf:games"], [racing, forza, gran turismo, need for speed, f1, nascar, dirt, rally, project cars, assetto, grid, motorsport]]}
+  - {id: g24, category: Video_Games, style: descriptive, split: dev, query: "split screen co-op game for couples", match: [["leaf:games"], [co-op, coop, overcooked, it takes two, unravel, lego, cuphead, borderlands, diablo, a way out, moving out, mario party]]}
+  - {id: g25, category: Video_Games, style: descriptive, split: test, query: "lightweight wireless mouse for fps games", match: [[mouse], [wireless], [light*, ultralight, gaming]], soft: [2], not_types: [pad, mat], accessory_check: true}
+  - {id: g26, category: Video_Games, style: descriptive, split: dev, query: "rechargeable batteries for xbox controller", match: [[battery, batteries, battery pack, charger, charging, rechargeable], [xbox]]}
+  - {id: g27, category: Video_Games, style: descriptive, split: test, query: "carrying case for a ps5 controller", match: [[case, bag, pouch], [controller, ps5, dualsense], [ps5, playstation 5, dualsense]]}
+  - {id: g28, category: Video_Games, style: descriptive, split: dev, query: "ergonomic controller for big hands", match: [[controller, gamepad], [ergonomic, grip, large, pro]], soft: [1], not_types: [joystick*, thumbstick*, analog stick*, battery, charger, adapter, trigger*, faceplate*, kit, parts, cap*], accessory_check: true}
+  - {id: g29, category: Video_Games, style: descriptive, split: test, query: "open world adventure game", match: [["leaf:games"], [open world, adventure, zelda, skyrim, witcher, grand theft auto, gta, red dead, "assassin's creed", horizon, fallout]]}
+  - {id: g30, category: Video_Games, style: descriptive, split: dev, query: "educational game for young kids", match: [["leaf:games"], [learn*, educational, abc, math, reading, kids, preschool, leapfrog, vtech, dora, sesame, brain]]}
+  - {id: g31, category: Video_Games, style: descriptive, split: test, query: "fitness game to exercise at home", match: [[fitness, exercise, workout, ring fit, just dance, dance, wii fit, zumba, yoga, sports, boxing]]}
+  - {id: g32, category: Video_Games, style: descriptive, split: dev, query: "retro console with built in classic games", match: [[retro, classic, mini, plug and play, handheld], [console, system, games built in, built in games]]}
+  - {id: g33, category: Video_Games, style: descriptive, split: test, query: "surround sound headset for ps5", match: [[headset, headphone*], [ps5, playstation 5], [surround, "7.1", 3d, tempest]], soft: [2], accessory_check: true}
+  - {id: g34, category: Video_Games, style: descriptive, split: dev, query: "rgb gaming keyboard and mouse combo", match: [[keyboard], [mouse], [combo, set, bundle, kit]], accessory_check: true}
+  # ---- problem
+  - {id: g35, category: Video_Games, style: problem, split: dev, query: "controller without stick drift", match: [[hall effect, drift, replacement joystick*, replacement analog*, replacement thumb*, analog stick*, thumbstick*, joystick module, analog joystick*, stick module*]]}
+  - {id: g36, category: Video_Games, style: problem, split: test, query: "headset that doesn't hurt my ears with glasses", match: [[headset, headphone*], [comfort*, lightweight, memory foam, ear cushion*, ear pad*, breathable, soft, glasses]], soft: [1], accessory_check: true}
+  - {id: g37, category: Video_Games, style: problem, split: dev, query: "replacement ear pads for a worn headset", match: [[ear pad*, earpad*, ear cushion*, earcup*, cushions, ear cups]]}
+  - {id: g38, category: Video_Games, style: problem, split: test, query: "joy-con drifting fix", match: [[joy-con, joycon, joy con], [replacement, joystick, analog, thumb stick, thumbstick, repair, kit]]}
+  - {id: g39, category: Video_Games, style: problem, split: dev, query: "controller battery dies too fast", match: [[battery, batteries, battery pack, rechargeable, charging, charger], [controller*, xbox, ps4, ps5, switch, joy-con]]}
+  - {id: g40, category: Video_Games, style: problem, split: test, query: "my mouse double clicks by itself", match: [[mouse], [gaming, wireless, wired, switch*, optical]], soft: [1], not_types: [pad, mat, bungee], accessory_check: true}
+  - {id: g41, category: Video_Games, style: problem, split: dev, query: "console keeps overheating", match: [[cool*, fan, heatsink, heat sink, vertical stand], [ps4, ps5, xbox, switch, console, playstation]], exclude: [controller]}
+  - {id: g42, category: Video_Games, style: problem, split: test, query: "hdmi port broken on ps4", match: [[hdmi], [port, socket, connector, replacement, jack], [ps4, playstation 4, ps5, xbox, playstation]]}
+  - {id: g43, category: Video_Games, style: problem, split: dev, query: "switch screen keeps getting scratched", match: [[screen protector, tempered glass, case, cover, skin, shell], [switch]]}
+  - {id: g44, category: Video_Games, style: problem, split: test, query: "keyboard keys are too loud", match: [[keyboard, o-ring*, o ring*, switch dampener*, dampen*], [silent, quiet, membrane, dampen*, o-ring*, o ring*, keyboard]]}
+  - {id: g45, category: Video_Games, style: problem, split: dev, query: "can't hear footsteps in shooter games", match: [[headset, headphone*, dac, amp, earbuds, sound card], [surround, "7.1", 3d, gaming]], soft: [1]}
+  - {id: g46, category: Video_Games, style: problem, split: test, query: "wrist pain from using a mouse", match: [[mouse, mouse pad, wrist rest, wrist], [ergonomic, vertical, wrist, rest, support]]}
+  - {id: g47, category: Video_Games, style: problem, split: dev, query: "my switch won't charge", match: [[charger, charging, dock, usb-c, usb c, power adapter, ac adapter, charging port], [switch]]}
+  - {id: g48, category: Video_Games, style: problem, split: test, query: "lost the sensor bar for my wii", match: [[sensor bar, sensor], [wii]]}
+  - {id: g49, category: Video_Games, style: problem, split: dev, query: "ps4 controller not charging", match: [[charging, charger, cable, micro usb, charge, charging port, dock], [ps4, playstation 4, dualshock]]}
+  - {id: g50, category: Video_Games, style: problem, split: test, query: "xbox controller keeps disconnecting from my pc", match: [[wireless adapter, receiver, dongle, bluetooth adapter, usb adapter, adapter], [xbox, controller, pc]]}

@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  ReviewLens mint theme (RGB triplets, used through tailwind.config.js).
+  Pale mint page, mint header band, white cards, sea-green buttons, dark green headings.
+  Charts use soft pastels: mint, lavender, sky.
+*/
+:root {
+  --bg: 246 255 248;            /* #F6FFF8 page background */
+  --surface: 255 255 255;       /* cards */
+  --sunk: 236 250 242;          /* subtle fills, hovers */
+  --band: 210 252 228;          /* #D2FCE4 header band */
+  --ink: 31 52 41;              /* body text */
+  --heading: 24 80 40;          /* #185028 headings, logo */
+  --muted: 86 112 98;           /* secondary text */
+  --line: 205 236 219;          /* dividers, card borders */
+  --primary: 24 128 64;         /* #188040 links, focus, score bars */
+  --primary-soft: 214 250 230;  /* chips */
+  --accent: 112 232 176;        /* #70E8B0 buttons */
+  --accent-hover: 88 216 158;
+  --accent-line: 168 240 208;   /* #A8F0D0 input borders */
+  --mark: 46 170 110;           /* highlight underline */
+  --mark-soft: 205 245 224;     /* highlight fill */
+  --star: 232 172 40;
+  --beauty: 122 91 192;         /* purple */
+  --appliances: 36 128 92;      /* green */
+  --games: 63 120 192;          /* blue */
+  --chart-mint: 134 225 180;
+  --chart-lavender: 196 181 253;
+  --chart-sky: 160 204 245;
+  color-scheme: light;
+}
+
+@layer base {
+  body { @apply bg-bg font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display text-heading; text-wrap: balance; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-primary; outline-style: solid; }
+  ::selection { @apply bg-accent/40; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-accent-line bg-surface px-3.5 py-1.5
+           text-sm font-semibold text-heading transition hover:bg-sunk disabled:opacity-50;
+  }
+  .btn-primary { @apply border-accent bg-accent text-heading hover:border-accent-hover hover:bg-accent-hover; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full bg-primary-soft px-2.5 py-0.5 text-xs text-heading; }
+  .card { @apply rounded-xl border border-line bg-surface shadow-card; }
+  .field {
+    @apply rounded-lg border border-accent-line bg-surface px-2.5 py-1.5 text-sm text-ink
+           focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent/50;
+  }
+  .hl { @apply rounded-sm bg-mark-soft px-0.5 text-inherit; box-shadow: inset 0 -2px 0 rgb(var(--mark)); }
+  .seg { @apply inline-flex overflow-hidden rounded-lg border border-accent-line bg-surface text-xs; }
+  .seg button { @apply px-2.5 py-1 text-muted transition hover:bg-sunk; }
+  .seg button[aria-pressed="true"] { @apply bg-accent font-semibold text-heading; }
+  .eyebrow { @apply text-[0.7rem] font-semibold uppercase tracking-wider text-muted; }
+  .pill-ok { @apply inline-grid h-6 min-w-6 place-items-center rounded-full bg-primary-soft px-1.5 text-xs font-bold text-primary; }
+  .pill-no { @apply inline-grid h-6 min-w-6 place-items-center rounded-full bg-sunk px-1.5 text-xs font-bold text-muted; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,275 @@
+query_id,asin,label,rule_label,kind,source,note
+b10,B0190NFLLA,relevant,not relevant,correction,manual review 2026-11-30,A 15-piece makeup brush set matches the requested product type.
+b10,B07MB33JQV,not relevant,not relevant,correction,manual review 2026-11-30,Changed 2026-11-30 by reviewer decision: a single brush is not relevant for a 'set' query.
+b10,B07Y9CMDQG,not relevant,not relevant,correction,manual review 2026-11-30,
+b26,B07PJ51LJK,relevant,not relevant,correction,manual review 2026-11-30,A home nail-extension/manicure gel kit with drill is a manicure kit.
+b26,B09BZB4GG5,relevant,not relevant,correction,manual review 2026-11-30,
+b42,B07P8WJWCP,relevant,not relevant,correction,manual review 2026-11-30,Lip gloss set matches the requested product type; stickiness cannot be verified from title.
+b42,B07V1PDDLD,relevant,not relevant,correction,manual review 2026-11-30,Lip gloss collection matches the requested product type; stickiness cannot be verified from title.
+b42,B01AQ1VPRE,relevant,not relevant,correction,manual review 2026-11-30,Matte lip gloss is still lip gloss; finish does not make it a different product type.
+b04,B01FIL4PJ2,relevant,not relevant,correction,manual review 2026-11-30,"Mascara matches the requested product type, but waterproof performance is not stated."
+b04,B0143XDZU6,relevant,not relevant,correction,manual review 2026-11-30,Mascara matches the product type; the title does not establish the no-clump/no-flake feature.
+b05,B07G365HQG,not relevant,relevant,correction,manual review 2026-11-30,"This is an eyebrow pen/pencil, not liquid eyeliner."
+b35,B01BM1UQTA,relevant,not relevant,correction,manual review 2026-11-30,This is sunscreen; the no-white-cast attribute is not verifiable from the title.
+b35,B0746N7WPZ,relevant,not relevant,correction,manual review 2026-11-30,This is sunscreen; the no-white-cast attribute is not verifiable from the title.
+b35,B07D4GPJ7H,relevant,not relevant,correction,manual review 2026-11-30,This is a sunscreen stick; the no-white-cast attribute is not verifiable from the title.
+b35,B08L8XFJ5D,relevant,not relevant,correction,manual review 2026-11-30,This is sunscreen; the no-white-cast attribute is not verifiable from the title.
+b07,B00HUKV5LG,relevant,not relevant,correction,manual review 2026-11-30,The title explicitly identifies beard oil.
+b24,B07Q6Y3V1W,relevant,not relevant,correction,manual review 2026-11-30,Beachwaver S1.25 is a curling iron product; the title is abbreviated but identifies the model.
+b38,B07F1M95L8,relevant,not relevant,correction,manual review 2026-11-30,This is mascara; clumping/flaking performance is not established by the title.
+b38,B00W6X0I56,relevant,not relevant,correction,manual review 2026-11-30,This is mascara; clumping/flaking performance is not established by the title.
+a40,B09G97WC33,not relevant,relevant,correction,manual review 2026-11-30,A replacement cooktop is not a targeted repair part for a burner that will not light.
+a40,B08RYZ98QX,relevant,not relevant,correction,manual review 2026-11-30,A stove burner replacement element is directly related to a non-working burner.
+a40,B07V7V2WV3,relevant,not relevant,correction,manual review 2026-11-30,This is a replacement burner element set for ranges/stoves.
+a40,B00DUX5SRE,relevant,not relevant,correction,manual review 2026-11-30,This is a replacement cooktop burner heating element.
+a37,B08QMG46J8,relevant,not relevant,correction,manual review 2026-11-30,
+a37,B08LQ87N1N,relevant,not relevant,correction,manual review 2026-11-30,
+a37,B0756DVSBT,relevant,not relevant,correction,manual review 2026-11-30,
+a37,B09KZQGFSG,relevant,not relevant,correction,manual review 2026-11-30,
+a37,B099N541XR,relevant,not relevant,correction,manual review 2026-11-30,
+a21,B016Z80WGW,relevant,not relevant,correction,manual review 2026-11-30,A 4.5 cu ft refrigerator can still be a compact/dorm refrigerator; product type matches.
+a21,B0BZVR36KW,relevant,not relevant,correction,manual review 2026-11-30,A 3.5 cu ft mini refrigerator matches the compact fridge query.
+a21,B08W3YFC11,not relevant,not relevant,correction,manual review 2026-11-30,
+a09,B009CEP78A,relevant,not relevant,correction,manual review 2026-11-30,The title explicitly identifies a humidifier wick filter; category path appears mislabeled.
+a09,B015WDPBYE,relevant,not relevant,correction,manual review 2026-11-30,The title explicitly identifies a replacement humidifier wick filter; category path alone should not override title.
+a45,B001M8K5TU,relevant,not relevant,correction,manual review 2026-11-30,A coffee-machine filter is relevant to preventing grounds in the cup.
+a45,B07VN6QRQL,relevant,not relevant,correction,manual review 2026-11-30,A coffee filter is relevant to the grounds-in-cup problem.
+a45,B06WLQDXZ6,relevant,not relevant,correction,manual review 2026-11-30,Disposable coffee filters for Keurig are relevant filtration products.
+a45,B07NXWJ7CN,relevant,not relevant,correction,manual review 2026-11-30,A reusable K-Cup filter/pod is relevant to coffee filtration.
+a33,B07VRM1C1C,not relevant,relevant,correction,manual review 2026-11-30,A washer tub seal is not a washer door seal/door boot.
+a50,B07S8YVD2N,relevant,not relevant,correction,manual review 2026-11-30,An indoor dryer vent kit can address lint escaping/venting problems.
+a42,B079FS224Y,relevant,not relevant,correction,manual review 2026-11-30,A refrigerator dispenser hose can be a leak source/replacement part.
+a42,B07FNBVX5X,relevant,not relevant,correction,manual review 2026-11-30,A refrigerator water reservoir can be a leak source/replacement part.
+a04,B09TKW11WZ,relevant,not relevant,correction,manual review 2026-11-30,This is a countertop ice maker; cube versus nugget style is not specified in the query.
+a04,B09TZLYLP4,relevant,not relevant,correction,manual review 2026-11-30,This is a countertop ice maker; cube versus nugget style is not specified in the query.
+a04,B0B3SRMSJY,relevant,not relevant,correction,manual review 2026-11-30,This is a countertop ice maker; cube versus nugget style is not specified in the query.
+a04,B09FQB6VVM,relevant,not relevant,correction,manual review 2026-11-30,This is a countertop ice maker.
+a04,B09FLHRGH2,relevant,not relevant,correction,manual review 2026-11-30,This is a countertop ice maker.
+a30,B00LQDBF2M,relevant,not relevant,correction,manual review 2026-11-30,"The title identifies a GE appliance door handle; likely a refrigerator handle, but the abbreviated title makes this borderline."
+a30,B00UW7C90A,relevant,not relevant,correction,manual review 2026-11-30,"The title identifies a GE appliance door handle; likely a refrigerator handle, but the abbreviated title makes this borderline."
+g19,B002LVU0II,not relevant,relevant,correction,manual review 2026-11-30,"Dead Space is listed as PS3, while the query specifically requests PS4."
+g19,B09FZYSXCM,relevant,not relevant,correction,manual review 2026-11-30,Ikai Launch Edition is explicitly a PlayStation 4 horror game.
+g19,7561321074,not relevant,relevant,correction,manual review 2026-11-30,The title does not identify a PS4 version; platform match cannot be confirmed.
+g19,B00DC6HHZA,not relevant,relevant,correction,manual review 2026-11-30,"The title describes hidden-object mysteries, not clearly a scary PS4 game; platform is also unspecified."
+g19,B00005ME6O,not relevant,relevant,correction,manual review 2026-11-30,The title does not identify a PS4 version; platform match cannot be confirmed.
+g33,B09XTQZWMX,relevant,not relevant,correction,manual review 2026-11-30,This title explicitly lists PS5 compatibility and 7.1 surround sound.
+g21,B08DXM1QDV,relevant,not relevant,correction,manual review 2026-11-30,The title explicitly says wired PC game controller and lists PC Windows compatibility.
+g21,B01H59CMQI,relevant,not relevant,correction,manual review 2026-11-30,The title explicitly says compatible with Windows PC.
+g17,B000056SPM,relevant,not relevant,correction,manual review 2026-11-30,"A flight-sim yoke is a flight-simulator control device, even though it is not a joystick."
+g17,B005ILK02E,relevant,not relevant,correction,manual review 2026-11-30,"A flight-sim yoke bundle is a flight-simulator control device, even though it is not a joystick."
+g35,B08XY4WH45,relevant,not relevant,correction,manual review 2026-11-30,A replacement controller stick module is directly relevant to addressing stick drift.
+g27,B08NVWF88Q,not relevant,not relevant,correction,manual review 2026-11-30,
+g27,B074XLR15Q,not relevant,relevant,correction,manual review 2026-11-30,The title specifies “PS4 Case”; it does not establish a PS5 controller carrying case.
+g09,B09FDTVV31,not relevant,not relevant,correction,manual review 2026-11-30,
+g09,B0C6WZZ7FG,relevant,not relevant,correction,manual review 2026-11-30,The title explicitly identifies an Xbox One-compatible controller.
+b21,B07K41QYCR,relevant,relevant,confirmation,manual review 2026-11-30,
+b21,B01C7L1B66,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b21,B076JK3DCC,relevant,relevant,confirmation,manual review 2026-11-30,
+b21,B009WUFLNU,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b21,B06XDXNV2Y,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b21,B00UK5YWMM,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b21,B07G375Q36,relevant,relevant,confirmation,manual review 2026-11-30,
+b21,B00XVZCY96,relevant,relevant,confirmation,manual review 2026-11-30,
+b10,B07GS93SMP,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b10,B06XWM75NC,relevant,relevant,confirmation,manual review 2026-11-30,
+b10,B00MGAJ5GM,relevant,relevant,confirmation,manual review 2026-11-30,
+b10,B074N573MS,relevant,relevant,confirmation,manual review 2026-11-30,
+b10,B08L9QYMGR,relevant,relevant,confirmation,manual review 2026-11-30,
+b26,B08BZ6XSK6,relevant,relevant,confirmation,manual review 2026-11-30,
+b26,B08NX51TQR,relevant,relevant,confirmation,manual review 2026-11-30,
+b26,B08P1LJT69,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b26,B07XQCP6J1,relevant,relevant,confirmation,manual review 2026-11-30,
+b26,B08H1XKLMS,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b26,B087J1WB1H,relevant,relevant,confirmation,manual review 2026-11-30,
+b42,B07ZN13NCN,relevant,relevant,confirmation,manual review 2026-11-30,
+b42,B08C5GP7L4,relevant,relevant,confirmation,manual review 2026-11-30,
+b42,B00KLK363C,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b42,B07KQGN4J1,relevant,relevant,confirmation,manual review 2026-11-30,
+b42,B0BBK1B5BT,relevant,relevant,confirmation,manual review 2026-11-30,
+b04,B0147RM9T6,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b04,B085KVCHM3,relevant,relevant,confirmation,manual review 2026-11-30,
+b04,B01N41CERY,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b04,B07YB5BYM3,relevant,relevant,confirmation,manual review 2026-11-30,
+b04,B08BYF7VXK,relevant,relevant,confirmation,manual review 2026-11-30,
+b04,B07RZLZF24,relevant,relevant,confirmation,manual review 2026-11-30,
+b05,B07YSFV261,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b05,B07WDS13QZ,relevant,relevant,confirmation,manual review 2026-11-30,
+b05,B074PVG7TX,relevant,relevant,confirmation,manual review 2026-11-30,
+b05,B088CT1RL7,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b05,B07X8HB2G5,relevant,relevant,confirmation,manual review 2026-11-30,
+b05,B07S1XH21J,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b05,B09RZH6KMM,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b35,B00X6P92OG,relevant,relevant,confirmation,manual review 2026-11-30,
+b35,B08NJ5BTWG,relevant,relevant,confirmation,manual review 2026-11-30,
+b35,B0855L611L,relevant,relevant,confirmation,manual review 2026-11-30,
+b35,B08R8XM54F,relevant,relevant,confirmation,manual review 2026-11-30,
+b07,B01N8ZPJVO,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b07,B01AO3TMRO,relevant,relevant,confirmation,manual review 2026-11-30,
+b07,B07TKJQK7P,relevant,relevant,confirmation,manual review 2026-11-30,
+b07,B08SJM3PCV,relevant,relevant,confirmation,manual review 2026-11-30,
+b07,B01MY7SE2G,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b07,B017I3PBBY,relevant,relevant,confirmation,manual review 2026-11-30,
+b07,B08TLVZQGC,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b24,B092YZ61W6,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b24,B08LPMLDVJ,relevant,relevant,confirmation,manual review 2026-11-30,
+b24,B000O5XP3U,relevant,relevant,confirmation,manual review 2026-11-30,
+b24,B08GKNDPGC,relevant,relevant,confirmation,manual review 2026-11-30,
+b24,B08JYFGQYB,relevant,relevant,confirmation,manual review 2026-11-30,
+b38,B085C6JMWQ,relevant,relevant,confirmation,manual review 2026-11-30,
+b38,B01557EHW4,relevant,relevant,confirmation,manual review 2026-11-30,
+b38,B07MLZN3C8,relevant,relevant,confirmation,manual review 2026-11-30,
+b38,B013H1JZ2W,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b38,B00VKOHS2I,not relevant,not relevant,confirmation,manual review 2026-11-30,
+b38,B00FR2ZSUS,relevant,relevant,confirmation,manual review 2026-11-30,
+a40,B005BNMC5C,relevant,relevant,confirmation,manual review 2026-11-30,
+a40,B07PFJ52SG,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a40,B01M3MJL0R,relevant,relevant,confirmation,manual review 2026-11-30,
+a40,B09XDMNB1F,relevant,relevant,confirmation,manual review 2026-11-30,
+a37,B07H16C27H,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a37,B07ZV63HZY,relevant,relevant,confirmation,manual review 2026-11-30,
+a37,B08BZ8MBK2,relevant,relevant,confirmation,manual review 2026-11-30,
+a21,B091NSV1BB,relevant,relevant,confirmation,manual review 2026-11-30,
+a21,B07SS9XF2C,relevant,relevant,confirmation,manual review 2026-11-30,
+a21,B0992B7ZD7,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a21,B087G9QBFW,relevant,relevant,confirmation,manual review 2026-11-30,
+a21,B0B6Z36SC1,relevant,relevant,confirmation,manual review 2026-11-30,
+a09,B08QHB4NVS,relevant,relevant,confirmation,manual review 2026-11-30,
+a09,B08MPK4NDJ,relevant,relevant,confirmation,manual review 2026-11-30,
+a09,B01LWAGPWK,relevant,relevant,confirmation,manual review 2026-11-30,
+a09,B081292F9V,relevant,relevant,confirmation,manual review 2026-11-30,
+a45,B000DLB2FI,relevant,relevant,confirmation,manual review 2026-11-30,
+a45,B07JPJPKDD,relevant,relevant,confirmation,manual review 2026-11-30,
+a45,B099QHBFP2,relevant,relevant,confirmation,manual review 2026-11-30,
+a45,B07BYC8FVQ,relevant,relevant,confirmation,manual review 2026-11-30,
+a33,B07B9S7DTF,relevant,relevant,confirmation,manual review 2026-11-30,
+a33,B07W5Y3M93,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a33,B09NNHZMHX,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a33,B09MG2HXTQ,relevant,relevant,confirmation,manual review 2026-11-30,
+a33,B01M8NW4PJ,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a33,B00AF7V5VQ,relevant,relevant,confirmation,manual review 2026-11-30,
+a33,B079S6B4RG,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a50,B09X9SQXJN,relevant,relevant,confirmation,manual review 2026-11-30,
+a50,B08GPGGV37,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a50,B087D8MZCS,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a50,B000DZFTC6,relevant,not relevant,correction,manual review 2026-11-30,Changed 2026-11-30 by reviewer decision: indoor dryer vent kits are relevant for lint problems.
+a50,B00M10974C,relevant,relevant,confirmation,manual review 2026-11-30,
+a50,B08PPBZ868,relevant,relevant,confirmation,manual review 2026-11-30,
+a50,B08HQBLR3D,relevant,relevant,confirmation,manual review 2026-11-30,
+a42,B07T6HPGQL,relevant,relevant,confirmation,manual review 2026-11-30,
+a42,B08CBF8Y31,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a42,B07P9NYKNB,relevant,relevant,confirmation,manual review 2026-11-30,
+a42,B07QGN75Y1,relevant,relevant,confirmation,manual review 2026-11-30,
+a42,B07C43FLTD,relevant,relevant,confirmation,manual review 2026-11-30,
+a42,B09NDJB51M,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a04,B0B3J4377J,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a04,B0C8M96LVZ,relevant,relevant,confirmation,manual review 2026-11-30,
+a04,B0CFLQ4FM6,relevant,relevant,confirmation,manual review 2026-11-30,
+a04,B09HZTRBD6,relevant,relevant,confirmation,manual review 2026-11-30,
+a04,B096Y26K91,relevant,relevant,confirmation,manual review 2026-11-30,
+a30,B00MOCNT28,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a30,B005BNN4Y0,relevant,relevant,confirmation,manual review 2026-11-30,
+a30,B00AFSMJQU,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a30,B010HCBIXI,relevant,relevant,confirmation,manual review 2026-11-30,
+a30,B00PN2MZ3U,relevant,relevant,confirmation,manual review 2026-11-30,
+a30,B099DWWVXP,relevant,relevant,confirmation,manual review 2026-11-30,
+g19,B001EYUS8A,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g19,B00GS6A5YG,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g19,B07MSGBLWX,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g33,B0B2W7Q1CM,relevant,relevant,confirmation,manual review 2026-11-30,
+g33,B09SHVFTWR,relevant,relevant,confirmation,manual review 2026-11-30,
+g33,B0BB78HJFH,relevant,relevant,confirmation,manual review 2026-11-30,
+g33,B07Y821PN2,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g33,B09LPXKFJY,relevant,relevant,confirmation,manual review 2026-11-30,
+g33,B07TSLTMWR,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g33,B08Z7SWKRX,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g16,B0BLXSZJTF,relevant,relevant,confirmation,manual review 2026-11-30,
+g16,B07HF29CXN,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g16,B08BR9TSKS,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g16,B0B1LVMHSY,relevant,relevant,confirmation,manual review 2026-11-30,
+g16,B09TKB6Y3Q,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g16,B08RJKSWQH,relevant,relevant,confirmation,manual review 2026-11-30,
+g16,B08SLXNLPR,relevant,relevant,confirmation,manual review 2026-11-30,
+g38,B07KPC5Z4D,relevant,relevant,confirmation,manual review 2026-11-30,
+g38,B08PPFF6GR,relevant,relevant,confirmation,manual review 2026-11-30,
+g38,B08SW8HCJT,relevant,relevant,confirmation,manual review 2026-11-30,
+g38,B096VDHRX8,relevant,relevant,confirmation,manual review 2026-11-30,
+g38,B07Q7639V3,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g21,B07V1MB34S,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g21,B078T5CLBL,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g21,B07DL191Y3,relevant,relevant,confirmation,manual review 2026-11-30,
+g21,B07GCW1VQR,relevant,relevant,confirmation,manual review 2026-11-30,
+g21,B0B41HWBGM,relevant,relevant,confirmation,manual review 2026-11-30,
+g21,B0B8MMZTQC,relevant,relevant,confirmation,manual review 2026-11-30,
+g17,B09MDCYDW3,relevant,relevant,confirmation,manual review 2026-11-30,
+g17,B08P4J599V,relevant,relevant,confirmation,manual review 2026-11-30,
+g17,B00164AZA4,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g17,B00006BA0Q,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g17,B07GPRYQCL,relevant,relevant,confirmation,manual review 2026-11-30,
+g17,B01G6GT3BI,relevant,relevant,confirmation,manual review 2026-11-30,
+g35,B07RQSF712,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g35,B08968PM6X,relevant,relevant,confirmation,manual review 2026-11-30,
+g35,B08X19P5DD,relevant,relevant,confirmation,manual review 2026-11-30,
+g35,B07D11Y2RF,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g35,B0B1DBT4SB,relevant,relevant,confirmation,manual review 2026-11-30,
+g35,B088LVND8Y,relevant,relevant,confirmation,manual review 2026-11-30,
+g35,B08JWMJSB6,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g27,B07TZN6CXV,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g27,B09PFP8QZL,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g27,B0888KK7P4,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g27,B071P57MXS,relevant,relevant,confirmation,manual review 2026-11-30,
+g27,B08KNN9VH2,relevant,relevant,confirmation,manual review 2026-11-30,
+g27,B0BN2H85MF,relevant,relevant,confirmation,manual review 2026-11-30,
+g09,B0B56BZGWG,relevant,relevant,confirmation,manual review 2026-11-30,
+g09,B0C28T92ZD,relevant,relevant,confirmation,manual review 2026-11-30,
+g09,B0BF12FG6H,relevant,relevant,confirmation,manual review 2026-11-30,
+g09,B07NQBN3ZP,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g09,B0BF4VGVGF,relevant,relevant,confirmation,manual review 2026-11-30,
+g09,B07RJRQ1YD,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g04,B08LNHDHRV,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g04,B07HDV83S9,relevant,relevant,confirmation,manual review 2026-11-30,
+g04,B085C92M99,relevant,relevant,confirmation,manual review 2026-11-30,
+g04,B08CZSXS6X,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g04,B08FBLG865,relevant,relevant,confirmation,manual review 2026-11-30,
+g04,B07XXW7BGR,relevant,relevant,confirmation,manual review 2026-11-30,
+g04,B085HLJ4S9,not relevant,not relevant,confirmation,manual review 2026-11-30,
+g04,B08CXBDNFM,not relevant,not relevant,confirmation,manual review 2026-11-30,
+a10,B08HML75J7,relevant,not relevant,correction,spot-check review 2026-11-30,"Product is a compact refrigerator, matching the requested mini fridge."
+a19,B01FZKBYMM,relevant,not relevant,correction,spot-check review 2026-11-30,Portable mini washing machine directly matches the requested small apartment washer.
+a23,B07YJMYQ72,not relevant,relevant,correction,spot-check review 2026-11-30,"This is a replacement grease filter, not a complete outside-venting range hood."
+a36,B004WSAHE0,relevant,not relevant,correction,spot-check review 2026-11-30,Replacement refrigerator water filter directly addresses bad-tasting fridge water.
+a38,B07RS9Q8F7,relevant,not relevant,correction,spot-check review 2026-11-30,Washer drain pump is a repair part that directly addresses a washer not draining.
+a39,B01C3HFFEI,not relevant,relevant,correction,spot-check review 2026-11-30,"Countertop ice maker is a separate appliance, not a repair part for the refrigerator's built-in ice maker."
+b20,B08KGW8NXS,not relevant,relevant,correction,spot-check review 2026-11-30,"Lipstick type matches, but the title does not establish the requested suitability for dry lips."
+b43,B001W4BTPS,not relevant,relevant,correction,spot-check review 2026-11-30,Shaving cream is not a razor or shaving device.
+g12,B07QFR6CS2,not relevant,relevant,correction,spot-check review 2026-11-30,Gaming headset with microphone is not a standalone USB microphone for streaming.
+g12,B087C3W5QS,not relevant,relevant,correction,spot-check review 2026-11-30,Gaming headset with microphone is not a standalone USB microphone for streaming.
+g25,B0B6175T1G,relevant,not relevant,correction,spot-check review 2026-11-30,Wireless gaming mouse matches the requested product type; wired dual-mode capability does not remove wireless support.
+g28,B0879KJTLY,not relevant,relevant,correction,spot-check review 2026-11-30,"Controller grip and thumb caps are accessories, not an ergonomic controller."
+g36,B09N8T31YC,not relevant,relevant,correction,spot-check review 2026-11-30,"Oculus Quest ear muffs are VR headset accessories, not a gaming headset designed for comfortable use with glasses."
+g47,B071K992RW,not relevant,relevant,correction,spot-check review 2026-11-30,External battery pack is not a repair part that fixes a Nintendo Switch charging fault.
+a02,B00K3S7MH8,relevant,relevant,confirmation,spot-check review 2026-11-30,
+a07,B076SBZFQJ,relevant,relevant,confirmation,spot-check review 2026-11-30,
+a36,B01GCCYZ46,relevant,relevant,confirmation,spot-check review 2026-11-30,
+a36,B09LTXH27B,relevant,relevant,confirmation,spot-check review 2026-11-30,
+a38,B091KWY1T8,not relevant,not relevant,confirmation,spot-check review 2026-11-30,
+a39,B07PY8GNN4,relevant,relevant,confirmation,spot-check review 2026-11-30,
+a44,B081N7Y4R3,not relevant,not relevant,confirmation,spot-check review 2026-11-30,
+a44,B0B363X66J,not relevant,not relevant,confirmation,spot-check review 2026-11-30,
+a47,B0BN7WFJJD,relevant,relevant,confirmation,spot-check review 2026-11-30,
+a48,B007Z1KJT4,relevant,relevant,confirmation,spot-check review 2026-11-30,
+b08,B08H4QJ1M6,relevant,relevant,confirmation,spot-check review 2026-11-30,
+b14,B088D2ZCD5,relevant,relevant,confirmation,spot-check review 2026-11-30,
+b14,B08G8J6B4W,relevant,relevant,confirmation,spot-check review 2026-11-30,
+b14,B0919CSWM7,relevant,relevant,confirmation,spot-check review 2026-11-30,
+b25,B075GM2KWM,relevant,relevant,confirmation,spot-check review 2026-11-30,
+b30,B08342TDL2,relevant,relevant,confirmation,spot-check review 2026-11-30,
+b30,B08HQLG8PV,relevant,relevant,confirmation,spot-check review 2026-11-30,
+b39,B01KANRO3C,relevant,relevant,confirmation,spot-check review 2026-11-30,
+b41,B00XTYEYWO,relevant,relevant,confirmation,spot-check review 2026-11-30,
+b43,B000B16AVQ,relevant,relevant,confirmation,spot-check review 2026-11-30,
+b43,B000EPUQKK,relevant,relevant,confirmation,spot-check review 2026-11-30,
+b44,B08SBV6Z57,relevant,relevant,confirmation,spot-check review 2026-11-30,
+g02,B07TXHH51F,relevant,relevant,confirmation,spot-check review 2026-11-30,
+g20,B07HGLQYRN,relevant,relevant,confirmation,spot-check review 2026-11-30,
+g20,B086Z5ZKV7,relevant,relevant,confirmation,spot-check review 2026-11-30,
+g50,B07JW5ZYHR,relevant,relevant,confirmation,spot-check review 2026-11-30,
